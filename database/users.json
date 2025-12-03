@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "name": "Test Customer",
+    "email": "customer@ahstore.com",
+    "password": "$2b$10$tMDhTpKJrQjH23xPhHCGg.XywITI2DsqzO0Z1GKE7PydrE9tUGEUy",
+    "phone": "01012345678",
+    "role": "customer",
+    "createdAt": "2025-12-02T13:02:20.910Z"
+  },
+  {
+    "id": 2,
+    "name": "Test Customer",
+    "email": "admin@ahstore.com",
+    "password": "$2b$10$ef6F224s7FS0hncvIkkqdOBkpDh.y0mlWU33az7gCcz2YTbLWyPAW",
+    "phone": "01012345678",
+    "role": "admin",
+    "createdAt": "2025-12-02T13:03:51.133Z"
+  },
+  {
+    "id": 1764760956668,
+    "name": "Nora Ortiz I",
+    "email": "jerald.feeney@gmail.com",
+    "password": "$2b$10$5TLcWFO1zrU.iO2Ar9Rf9e6hk7F/r6Xx488soeVeptrj.4bPZEK42",
+    "phone": "(926) 908-0079 x59400",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:22:36.668Z"
+  },
+  {
+    "id": 1764760957314,
+    "name": "Rayford Funk",
+    "email": "camie.paucek@yahoo.com",
+    "password": "$2b$10$bu1MvrHjuTK7koTmzsHOW.oo22Cg2s0bpK/mdCLh9WnHRDkuhXR76",
+    "phone": "1-944-227-9569 x999",
+    "role": "admin",
+    "createdAt": "2025-12-03T11:22:37.314Z"
+  },
+  {
+    "id": 1764760957833,
+    "name": "Ezequiel Hane DDS",
+    "email": "garnet.cole@gmail.com",
+    "password": "$2b$10$DrpJ8XoU.R.6nINI0CHcXOUCu/HCIjYwA0cO/vPI2IIO0/j.bQRxm",
+    "phone": "882-407-3407",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:22:37.833Z"
+  },
+  {
+    "id": 1764760958657,
+    "name": "Lachelle Huels",
+    "email": "thora.ferry@hotmail.com",
+    "password": "$2b$10$0Urfi3ef1b82ADfLFn9sUuGBGDqXeip3QbepqZtLRg7Iah3WUWl.u",
+    "phone": "375.884.5980 x259",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:22:38.657Z"
+  },
+  {
+    "id": 1764760959796,
+    "name": "Dr. Brandon Torphy",
+    "email": "berry.huels@hotmail.com",
+    "password": "$2b$10$Dg7rOgKDz/zt7izl55l2UuT3r4DsgYseu5H.JW90yz/4oChTQ5lty",
+    "phone": "(744) 964-2575 x74761",
+    "role": "admin",
+    "createdAt": "2025-12-03T11:22:39.796Z"
+  },
+  {
+    "id": 1764760960078,
+    "name": "Collin Willms",
+    "email": "morgan.hilpert@yahoo.com",
+    "password": "$2b$10$NTycFHDbvnZfvejvljDrE.tGpCWoveUXlxa7a6hwtdfd1.jP.kM8u",
+    "phone": "695-216-0797",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:22:40.078Z"
+  },
+  {
+    "id": 1764761497460,
+    "name": "Eula Pouros",
+    "email": "marcia.mitchell@yahoo.com",
+    "password": "$2b$10$arGJJbBnw.RaiTBeG.PiHu6OUdzuuiQzKRgqwUp6/IyCkanlQPXcu",
+    "phone": "1-376-071-3728",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:31:37.460Z"
+  },
+  {
+    "id": 1764761498254,
+    "name": "Mr. Dulcie Kiehn",
+    "email": "marisol.padberg@hotmail.com",
+    "password": "$2b$10$9lb9TarrPaBb457uNkmlWeb3AfM2c8oKdrskADgo.Ar5DCx/2Lvhi",
+    "phone": "(148) 719-6546",
+    "role": "admin",
+    "createdAt": "2025-12-03T11:31:38.254Z"
+  },
+  {
+    "id": 1764761498527,
+    "name": "Alla Hane",
+    "email": "randall.corkery@yahoo.com",
+    "password": "$2b$10$Gmem3hGwnUvc1jQAnuMkjOqy9rRUP4650Z7ckAzKs8jlygb32290O",
+    "phone": "502.205.8471",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:31:38.527Z"
+  },
+  {
+    "id": 1764761499423,
+    "name": "Adele Hyatt III",
+    "email": "lavonne.hagenes@gmail.com",
+    "password": "$2b$10$e0PYaHRFCMI6WoElVLaoqOF7WNMOcxkVgh/9lpKVTBbMlW94k18Le",
+    "phone": "286-535-9979",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:31:39.423Z"
+  },
+  {
+    "id": 1764761500659,
+    "name": "Mr. Boyd Rohan",
+    "email": "agnes.will@gmail.com",
+    "password": "$2b$10$rA7sV8//vLNyYHW/iMkdI.jyyye0pGnHlPWRwCK2K6woJozXkhi52",
+    "phone": "1-282-822-2714 x79270",
+    "role": "admin",
+    "createdAt": "2025-12-03T11:31:40.659Z"
+  },
+  {
+    "id": 1764761500900,
+    "name": "Mckinley Marks",
+    "email": "austin.christiansen@yahoo.com",
+    "password": "$2b$10$0AzNZAGeaINcJzR6cOZFlOBb96FZ2GYqoA0PP4zNFLFvEWWJMiBXC",
+    "phone": "(293) 384-6414",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:31:40.900Z"
+  },
+  {
+    "id": 1764761621076,
+    "name": "Felipe Howe III",
+    "email": "dewayne.cummerata@gmail.com",
+    "password": "$2b$10$61ZxLJz2qB0pOJwwm2.jNewo0uQEN/eZG4Z/6lT310JGJzcMA.Tey",
+    "phone": "460-048-8129 x1560",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:33:41.076Z"
+  },
+  {
+    "id": 1764761621682,
+    "name": "Mrs. Dominic Wuckert",
+    "email": "zelda.reinger@yahoo.com",
+    "password": "$2b$10$4Y.HLmpUXmpjOKyGUp96neKscMdxPUKttBWLAPmNEmovXVFjuaAU.",
+    "phone": "1-102-933-4701 x1766",
+    "role": "admin",
+    "createdAt": "2025-12-03T11:33:41.682Z"
+  },
+  {
+    "id": 1764761622043,
+    "name": "Bobbi Miller",
+    "email": "niesha.mosciski@hotmail.com",
+    "password": "$2b$10$b0fxnvdLG/y98X5FFbBN3OxalZfXbB6gTUURAOd/2/U3U6S3waxr6",
+    "phone": "081-112-2089 x3071",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:33:42.043Z"
+  },
+  {
+    "id": 1764761622860,
+    "name": "Mr. Antone O'Keefe",
+    "email": "dominic.boyle@yahoo.com",
+    "password": "$2b$10$6kWxrM5VAVEqhtilrU6dWuMEG8hfZiB3PxPxg451ImM9Wmi9eh9Qy",
+    "phone": "257-955-0817 x04937",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:33:42.860Z"
+  },
+  {
+    "id": 1764761623964,
+    "name": "Anton Mitchell",
+    "email": "mariano.gulgowski@yahoo.com",
+    "password": "$2b$10$Fs9Liqp46v9TO9H7Gmq3Z.tI/BabqzoDh72KtlAGqEyn60ykA6Zwm",
+    "phone": "944.598.3705 x768",
+    "role": "admin",
+    "createdAt": "2025-12-03T11:33:43.964Z"
+  },
+  {
+    "id": 1764761624190,
+    "name": "Rickie Deckow",
+    "email": "scot.tillman@gmail.com",
+    "password": "$2b$10$VFvmnejIjLsUHX3eoiHr6.BJoSfrWibZBDaYBh55DiWSW88BsGIVG",
+    "phone": "017-805-6514 x637",
+    "role": "customer",
+    "createdAt": "2025-12-03T11:33:44.190Z"
+  }
+]

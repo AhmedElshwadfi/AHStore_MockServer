@@ -1,0 +1,793 @@
+openapi: 3.0.0
+info:
+  title: AHStore E-commerce API
+  description: |
+    RESTful API for AHStore e-commerce platform
+    
+    ## Authentication
+    This API uses basic user authentication. After registration, use the login endpoint to authenticate.
+    
+    ## Testing Notes
+    - Base URL: http://localhost:3000
+    - All endpoints return JSON
+    - Server must be running on port 3000
+    
+  version: 1.0.0
+  contact:
+    name: AHStore Support
+    email: support@ahstore.com
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+
+tags:
+  - name: Authentication
+    description: User registration and login endpoints
+  - name: Products
+    description: Product management operations
+  - name: Orders
+    description: Order management operations
+  - name: Users
+    description: User management operations (Admin only)
+  - name: Statistics
+    description: Dashboard statistics
+
+paths:
+  /api/auth/register:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user
+      description: Create a new user account (customer or admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+              properties:
+                name:
+                  type: string
+                  example: "John Doe"
+                  minLength: 1
+                email:
+                  type: string
+                  format: email
+                  example: "john.doe@example.com"
+                password:
+                  type: string
+                  format: password
+                  minLength: 6
+                  example: "password123"
+                phone:
+                  type: string
+                  example: "+1234567890"
+                role:
+                  type: string
+                  enum: [customer, admin]
+                  default: customer
+                  example: "customer"
+            examples:
+              customer:
+                summary: Customer Registration
+                value:
+                  name: "John Doe"
+                  email: "john@example.com"
+                  password: "pass123456"
+                  phone: "+1234567890"
+                  role: "customer"
+              admin:
+                summary: Admin Registration
+                value:
+                  name: "Admin User"
+                  email: "admin@example.com"
+                  password: "admin123456"
+                  phone: "+1987654321"
+                  role: "admin"
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User registered successfully"
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          description: Bad request - validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                missing_fields:
+                  value:
+                    error: "Missing required fields"
+                invalid_email:
+                  value:
+                    error: "Invalid email format"
+                short_password:
+                  value:
+                    error: "Password must be at least 6 characters"
+                email_exists:
+                  value:
+                    error: "Email already registered"
+
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Login user
+      description: Authenticate user and return user details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "john.doe@example.com"
+                password:
+                  type: string
+                  format: password
+                  example: "password123"
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Login successful"
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          description: Missing email or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/products:
+    get:
+      tags:
+        - Products
+      summary: Get all products
+      description: Retrieve list of all products with optional category filter
+      parameters:
+        - name: category
+          in: query
+          description: Filter products by category
+          required: false
+          schema:
+            type: string
+            enum: [all, dress, shirt, pants, jacket, shoes, accessories]
+            example: "dress"
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags:
+        - Products
+      summary: Add new product (Admin only)
+      description: Create a new product in the store
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - category
+                - price
+                - stock
+              properties:
+                name:
+                  type: string
+                  minLength: 3
+                  example: "Summer Dress"
+                category:
+                  type: string
+                  enum: [dress, shirt, pants, jacket, shoes, accessories]
+                  example: "dress"
+                price:
+                  type: number
+                  format: float
+                  minimum: 0.01
+                  example: 49.99
+                stock:
+                  type: integer
+                  minimum: 0
+                  example: 100
+                description:
+                  type: string
+                  example: "Beautiful summer dress"
+                image:
+                  type: string
+                  format: uri
+                  example: "https://example.com/image.jpg"
+                icon:
+                  type: string
+                  example: "👗"
+      responses:
+        '201':
+          description: Product created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Product added successfully"
+                  product:
+                    $ref: '#/components/schemas/Product'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/products/{id}:
+    get:
+      tags:
+        - Products
+      summary: Get product by ID
+      description: Retrieve details of a specific product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Product ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Products
+      summary: Update product (Admin only)
+      description: Update an existing product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Product ID
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: "Updated Product Name"
+                category:
+                  type: string
+                  example: "dress"
+                price:
+                  type: number
+                  minimum: 0.01
+                  example: 59.99
+                stock:
+                  type: integer
+                  minimum: 0
+                  example: 50
+                description:
+                  type: string
+                  example: "Updated description"
+                image:
+                  type: string
+                  example: "https://example.com/new-image.jpg"
+      responses:
+        '200':
+          description: Product updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Product updated successfully"
+                  product:
+                    $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - Products
+      summary: Delete product (Admin only)
+      description: Remove a product from the store
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Product ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Product deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Product deleted successfully"
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/orders:
+    get:
+      tags:
+        - Orders
+      summary: Get all orders
+      description: Retrieve all orders with optional customer filter
+      parameters:
+        - name: customerId
+          in: query
+          description: Filter orders by customer ID
+          required: false
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+
+    post:
+      tags:
+        - Orders
+      summary: Create new order
+      description: Place a new order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - customerId
+                - customerName
+                - items
+                - shippingInfo
+              properties:
+                customerId:
+                  type: integer
+                  example: 1
+                customerName:
+                  type: string
+                  example: "John Doe"
+                items:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: "Summer Dress"
+                      price:
+                        type: number
+                        example: 49.99
+                      quantity:
+                        type: integer
+                        minimum: 1
+                        example: 2
+                shippingInfo:
+                  type: object
+                  required:
+                    - name
+                    - address
+                  properties:
+                    name:
+                      type: string
+                      example: "John Doe"
+                    address:
+                      type: string
+                      example: "123 Main St"
+                    city:
+                      type: string
+                      example: "New York"
+                    zip:
+                      type: string
+                      example: "10001"
+                    paymentMethod:
+                      type: string
+                      enum: [credit, debit, paypal, cash]
+                      example: "credit"
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Order created successfully"
+                  order:
+                    $ref: '#/components/schemas/Order'
+        '400':
+          description: Validation error or insufficient stock
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/orders/{id}:
+    get:
+      tags:
+        - Orders
+      summary: Get order by ID
+      description: Retrieve details of a specific order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Order ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/orders/{id}/status:
+    patch:
+      tags:
+        - Orders
+      summary: Update order status (Admin only)
+      description: Change the status of an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Order ID
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum: [Pending, Processing, Shipped, Delivered, Cancelled]
+                  example: "Shipped"
+      responses:
+        '200':
+          description: Order status updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Order status updated successfully"
+                  order:
+                    $ref: '#/components/schemas/Order'
+        '400':
+          description: Invalid status value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/users:
+    get:
+      tags:
+        - Users
+      summary: Get all users (Admin only)
+      description: Retrieve list of all registered users
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+
+  /api/users/{id}:
+    delete:
+      tags:
+        - Users
+      summary: Delete user (Admin only)
+      description: Remove a user from the system
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: User ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: User deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User deleted successfully"
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/stats:
+    get:
+      tags:
+        - Statistics
+      summary: Get dashboard statistics
+      description: Retrieve overall system statistics
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalUsers:
+                    type: integer
+                    example: 150
+                  totalProducts:
+                    type: integer
+                    example: 50
+                  totalOrders:
+                    type: integer
+                    example: 75
+                  totalRevenue:
+                    type: number
+                    format: float
+                    example: 12500.50
+                  pendingOrders:
+                    type: integer
+                    example: 10
+                  lowStockProducts:
+                    type: integer
+                    example: 5
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "John Doe"
+        email:
+          type: string
+          format: email
+          example: "john.doe@example.com"
+        phone:
+          type: string
+          example: "+1234567890"
+        role:
+          type: string
+          enum: [customer, admin]
+          example: "customer"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Summer Floral Dress"
+        category:
+          type: string
+          example: "dress"
+        price:
+          type: number
+          format: float
+          example: 49.99
+        stock:
+          type: integer
+          example: 15
+        icon:
+          type: string
+          example: "👗"
+        description:
+          type: string
+          example: "Beautiful floral print dress perfect for summer occasions"
+        image:
+          type: string
+          example: "https://example.com/image.jpg"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2024-01-16T14:20:00Z"
+
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        customerId:
+          type: integer
+          example: 1
+        customerName:
+          type: string
+          example: "John Doe"
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              name:
+                type: string
+                example: "Summer Dress"
+              price:
+                type: number
+                example: 49.99
+              quantity:
+                type: integer
+                example: 2
+        total:
+          type: number
+          format: float
+          example: 99.98
+        status:
+          type: string
+          enum: [Pending, Processing, Shipped, Delivered, Cancelled]
+          example: "Pending"
+        shippingInfo:
+          type: object
+          properties:
+            name:
+              type: string
+              example: "John Doe"
+            address:
+              type: string
+              example: "123 Main St"
+            city:
+              type: string
+              example: "New York"
+            zip:
+              type: string
+              example: "10001"
+            paymentMethod:
+              type: string
+              example: "credit"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2024-01-16T14:20:00Z"
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Error message description"
